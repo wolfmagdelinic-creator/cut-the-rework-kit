@@ -68,6 +68,8 @@ python3 -m ctr.run --split dev --drafter baselines.policy_only:draft --name floo
 python3 -m ctr.run --split dev --drafter baselines.maya_staffing:draft --name maya-start
 ```
 
+On Windows, use `python` in place of `python3`, and unzip with `tar -xf kit.zip` (or right-click kit.zip, Extract All, into the same folder). No git? Use Code > Download ZIP on the GitHub page, unzip it, then unzip kit.zip inside it.
+
 Python 3.10+ and the standard library only. You should see **30.8% right first time** for the floor (written rules on the HR record, human context off) and **46.3%** for the Maya staffing start.
 
 ### Free GPUs
@@ -79,7 +81,7 @@ You don't need to pay for compute. Prompts run to about 4,500 to 9,000 tokens, w
 
 Verify your Kaggle phone number before Friday: it can take a while. A laptop with a recent GPU (or an Apple M-series Mac with LM Studio) also works for small models.
 
-To run your own model, serve it behind an OpenAI-compatible endpoint (vLLM on Kaggle or Colab is easiest: `vllm serve <model> --max-model-len 8192 --dtype half`):
+To run your own model, serve it behind an OpenAI-compatible endpoint (vLLM on Kaggle or Colab is easiest: `vllm serve <model> --max-model-len 8192 --dtype half`; use 16384 if you show more than 3 past plans):
 
 ```bash
 export CTR_BASE_URL=http://localhost:8000/v1 CTR_MODEL=<model> CTR_HISTORY=3
