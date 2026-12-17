@@ -116,9 +116,10 @@ Everything is synthetic. Every desk, person, unit and rule is invented; the defe
 | Fri 18 Dec, 09:30 | Kickoff: the challenge, the rules, teams |
 | Fri 18 Dec, 13:30 | Midday check-in: setup help, team matching |
 | Sat 19 Dec, 13:00 | Midpoint check-in: first scoreboard read-out; best Stream 3 reviewer becomes the second scorer |
-| Sun 20 Dec, 11:00 to 12:00 and 15:00 to 16:00 | Optional office hours, booked individually |
+| Sun 20 Dec, 11:00 to 12:00 and 13:00 to 14:00 | Optional office hours, booked individually |
 | Sun 20 Dec, 12:00 | Hidden test inputs released |
 | Sun 20 Dec, 15:00 | **Submissions close** |
-| Sun 20 Dec, 16:00 | Top five demos and results |
+| Sun 20 Dec, 15:15 | Top five named; organisers rerun them on an L4 |
+| Sun 20 Dec, 16:00 to 17:30 | Top four present (15 minutes each), judges confer, winners at 17:15 |
 
 How to submit: [`SUBMISSION.md`](SUBMISSION.md). How you're judged: [`JUDGING.md`](JUDGING.md).
