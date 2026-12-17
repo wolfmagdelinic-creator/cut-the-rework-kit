@@ -49,7 +49,16 @@ python3 -m ctr.run --split dev --drafter baselines.policy_only:draft --name floo
 
 Python 3.10+ and the standard library only. You should see **46.7% right first time** on dev: that is the floor, a rules-only solver that ignores the desk's history.
 
-To run your own model (any OpenAI-compatible endpoint: vLLM, Ollama, LM Studio):
+### Free GPUs
+
+You don't need to pay for compute. Prompts run to about 4,000 to 8,000 tokens, which is too slow on a laptop CPU, so use a free cloud GPU:
+
+- **Kaggle Notebooks** (recommended): two T4 GPUs, about 30 GPU hours a week, free with a phone-verified account. Turn on "GPU T4 x2" and "Internet" in the notebook settings.
+- **Google Colab free tier**: one T4 when available. Sessions can end early, so save your adapter to Google Drive.
+
+Verify your Kaggle phone number before Friday: it can take a while. A laptop with a recent GPU (or an Apple M-series Mac with LM Studio) also works for small models.
+
+To run your own model, serve it behind an OpenAI-compatible endpoint (vLLM on Kaggle or Colab is easiest: `vllm serve <model> --max-model-len 8192 --dtype half`):
 
 ```bash
 export CTR_BASE_URL=http://localhost:8000/v1 CTR_MODEL=<model> CTR_HISTORY=3
