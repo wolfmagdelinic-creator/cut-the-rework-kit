@@ -84,9 +84,11 @@ Verify your Kaggle phone number before Friday: it can take a while. A laptop wit
 To run your own model, serve it behind an OpenAI-compatible endpoint (vLLM on Kaggle or Colab is easiest: `vllm serve <model> --max-model-len 8192 --dtype half`; use 16384 if you show more than 3 past plans):
 
 ```bash
-export CTR_BASE_URL=http://localhost:8000/v1 CTR_MODEL=<model> CTR_HISTORY=3
-python3 -m ctr.run --split dev --drafter baselines.llm_drafter:draft --name my-first-run --limit 40
+export CTR_BASE_URL=http://localhost:8000/v1 CTR_MODEL=<model> CTR_HISTORY=6
+python3 -m ctr.run --split dev --drafter baselines.maya_llm:draft --name my-first-run --limit 40
 ```
+
+`baselines/maya_llm.py` is Maya plus your model: Maya applies the rules and the human context and builds a ranked shortlist; your model picks from it the way the desk does, learning the habit from past plans. If the model's answer is unusable, Maya's pick goes in, so you start at 46.3%, not zero. `baselines/llm_drafter.py` is the harder route where the model does everything itself, rules included; it starts near 0%.
 
 Your own drafter is any Python function `draft(task, desk_card, desk_history, notes) -> plan`.
 
@@ -105,7 +107,7 @@ Everything is synthetic. Every desk, person, unit and rule is invented; the defe
 
 ## Rules
 
-1. **The plan comes from an open model** under MIT or Apache 2.0, up to 9 billion parameters. Tools the model calls (an eligibility checker, date maths, retrieval) are allowed and must be declared. Hand-written code that hard-codes the desks' rules or preferences, without the model making the choice, is not an eligible entry.
+1. **The plan comes from an open model** under MIT or Apache 2.0, up to 9 billion parameters. Tools the model calls (an eligibility checker, date maths, retrieval) are allowed and must be declared. Maya's gates, shortlist and approver routing in `baselines/` count as declared tools. Hand-written code that hard-codes the desks' rules or preferences, without the model making the choice, is not an eligible entry: the model must choose the people.
 2. Only this data set. Everything is built during the event.
 3. Never train on dev or on the hidden inputs. Dev is for checking yourself.
 4. Log your compute: GPU type and hours for every training and evaluation run (`compute.json`).
