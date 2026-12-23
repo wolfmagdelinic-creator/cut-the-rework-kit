@@ -1,5 +1,9 @@
 # Cut the Rework · starter kit
 
+**Cut the Rework 2 is open now:** Wednesday 23 to Wednesday 30 December 2026, 23:59 UK time. Eight linked jobs on a simulated company. Start in [`round-2`](round-2) and register at https://luma.com/yhohnal4.
+
+The rest of this page covers the UK edition, which has finished.
+
 **Fri 18 to Sun 20 Dec 2026 · online · hosted by WORK-SELF**
 
 AI agents now draft real work. A person still checks it, sends it back and checks it again. Every correction round is time the agent was meant to save. This weekend you build the agent whose work is approved **first time**.
